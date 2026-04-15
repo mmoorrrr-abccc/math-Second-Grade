@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رياضيات للصف الثانى الأبتدائى - الأستاذ / محمد السيد</title>
+    <style>
+        :root { --main-green: #00FF00; --bg-black: #000000; --dark-green: #004400; --light-yellow: #FFFF00; }
+        body {
+            background-color: var(--bg-black);
+            color: var(--main-green);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-size: 26px;
+            margin: 0;
+            padding: 15px;
+            line-height: 1.8;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ================= العداد الزمني (يظهر للاختبارات فقط) ================= */
+        .timer-box {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 4px solid #00FFFF;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 35px;
+            font-weight: bold;
+            color: #00FFFF;
+            z-index: 10000;
+            box-shadow: 0 0 20px #00FFFF;
+            animation: pulseTimer 1.5s infinite alternate;
+            direction: ltr;
+            display: none; /* مخفي افتراضياً */
+        }
+        @keyframes pulseTimer {
+            0% { box-shadow: 0 0 10px #00FFFF, inset 0 0 10px #00FFFF; transform: scale(1); }
+            100% { box-shadow: 0 0 30px #00FFFF, inset 0 0 20px #00FFFF; transform: scale(1.05); }
+        }
+
+        /* ================= مؤثرات الخلفية المبهجة والألعاب المتحركة ================= */
+        .bg-decorations {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1; overflow: hidden;
+        }
+        /* بالونات طائرة */
+        .balloon { position: absolute; font-size: 65px; bottom: -100px; animation: floatUp 12s linear infinite; opacity: 0.6; filter: drop-shadow(0 0 15px rgba(255,0,0,0.8)); }
+        .b1 { left: 10%; animation-delay: 0s; font-size: 75px; }
+        .b2 { left: 85%; animation-delay: 4s; font-size: 55px; }
+        .b3 { left: 40%; animation-delay: 8s; font-size: 85px; }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(-15deg); }
+            50% { transform: translateY(-60vh) rotate(15deg); }
+            100% { transform: translateY(-120vh) rotate(-15deg); }
+        }
+        /* دبدوب متحرك */
+        .teddy-bear {
+            position: absolute; font-size: 80px; bottom: 10px; right: -100px;
+            animation: walkBear 20s linear infinite; filter: drop-shadow(0 0 20px rgba(255,255,0,0.6));
+        }
+        @keyframes walkBear {
+            0% { transform: translateX(0) scaleX(-1); }
+            48% { transform: translateX(-110vw) scaleX(-1); }
+            50% { transform: translateX(-110vw) scaleX(1); }
+            98% { transform: translateX(100px) scaleX(1); }
+            100% { transform: translateX(100px) scaleX(-1); }
+        }
+        /* ملاهي */
+        .ferris-wheel {
+            position: absolute; font-size: 130px; top: 20px; right: 20px;
+            animation: spinWheel 12s linear infinite; opacity: 0.4; filter: drop-shadow(0 0 20px #FF00FF);
+        }
+        @keyframes spinWheel { 100% { transform: rotate(360deg); } }
+        /* صاروخ الفضاء */
+        .rocket {
+            position: absolute; font-size: 90px; bottom: -100px; left: -100px;
+            animation: flyRocket 18s linear infinite; filter: drop-shadow(0 0 20px #00FFFF);
+        }
+        @keyframes flyRocket {
+            0% { transform: translate(0, 0) rotate(45deg); }
+            100% { transform: translate(120vw, -120vh) rotate(45deg); }
+        }
+
+        /* ================= نظام الألعاب النارية ================= */
+        #fireworks-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; display: none; overflow: hidden;
+        }
+        .firework-particle {
+            position: absolute; font-size: 60px;
+            animation: burst 1.5s ease-out forwards;
+            filter: drop-shadow(0 0 25px #FFF);
+        }
+        @keyframes burst {
+            0% { transform: scale(0.1) translate(0, 0); opacity: 1; }
+            100% { transform: scale(2.5) translate(var(--tx), var(--ty)); opacity: 0; }
+        }
+
+        /* ================= الهيدر (ألوان متغيرة ومبهجة) ================= */
+        .header { 
+            text-align: center; border: 6px dashed var(--main-green); padding: 20px; 
+            border-radius: 25px; margin-bottom: 20px; margin-top: 15px;
+            animation: rainbowHeader 8s infinite alternate; 
+        }
+        @keyframes rainbowHeader {
+            0% { background: rgba(255, 0, 0, 0.15); border-color: #FF0000; box-shadow: 0 0 20px #FF0000; }
+            33% { background: rgba(0, 255, 0, 0.15); border-color: #00FF00; box-shadow: 0 0 20px #00FF00; }
+            66% { background: rgba(0, 0, 255, 0.15); border-color: #0000FF; box-shadow: 0 0 20px #0000FF; }
+            100% { background: rgba(255, 255, 0, 0.15); border-color: #FFFF00; box-shadow: 0 0 20px #FFFF00; }
+        }
+        .header h1 { font-size: 55px; margin: 10px 0; color: #FFFFFF; text-shadow: 0 0 15px var(--main-green), 0 0 30px var(--main-green); animation: pulse 1s infinite alternate; }
+        .teacher-info { color: var(--light-yellow); font-size: 50px; font-weight: bold; text-shadow: 0 0 15px #FF0000; margin: 10px 0; }
+        .phone { font-size: 40px; font-weight: bold; letter-spacing: 2px; color: #00FFFF; text-shadow: 0 0 10px #00FFFF; }
+
+        /* الأزرار العلوية */
+        .nav-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 30px; }
+        .nav-btn {
+            background: var(--dark-green); color: var(--main-green); border: 3px solid var(--main-green);
+            padding: 15px 25px; font-size: 24px; cursor: pointer; border-radius: 15px; transition: 0.3s; font-weight: bold;
+        }
+        .nav-btn.active, .nav-btn:hover { background: var(--main-green); color: black; box-shadow: 0 0 25px var(--main-green); transform: translateY(-8px) scale(1.05); }
+
+        /* المحتوى */
+        .tab-content { display: none; animation: fadeIn 0.5s; }
+        .active-tab { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        /* الصناديق والملاحظات */
+        .box { background: rgba(0, 17, 0, 0.9); border: 3px solid var(--dark-green); border-right: 15px solid var(--main-green); padding: 25px; border-radius: 20px; margin-bottom: 25px; box-shadow: 0 10px 20px rgba(0,255,0,0.15); transition: 0.3s; }
+        .box:hover { box-shadow: 0 10px 30px rgba(0,255,0,0.3); border-color: #00FF00; }
+        .note-title { color: var(--light-yellow); font-size: 35px; font-weight: bold; margin-bottom: 15px; border-bottom: 2px dashed var(--main-green); padding-bottom: 10px; text-shadow: 0 0 10px #FFFF00;}
+        .question-title { color: var(--light-yellow); font-weight: bold; margin-bottom: 15px; display: block; font-size: 32px; text-shadow: 0 0 5px #FFFF00;}
+        
+        /* === أزرار الإجابات === */
+        .options-list { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; justify-content: center;}
+        .opt-btn { 
+            background: #00FF00; color: #000000; border: 3px solid #FFFFFF; 
+            padding: 15px 35px; border-radius: 15px; cursor: pointer; 
+            font-size: 30px; font-weight: bold; transition: 0.2s; 
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            box-shadow: 0 6px 0 #008800, 0 10px 15px rgba(0,0,0,0.5); 
+        }
+        .opt-btn:hover { background: #ADFF2F; transform: translateY(-3px); box-shadow: 0 9px 0 #008800, 0 15px 20px rgba(0,0,0,0.5); }
+        .opt-btn:active { transform: translateY(6px); box-shadow: none; }
+        .opt-btn:disabled { cursor: not-allowed; opacity: 0.9; transform: none; box-shadow: none; }
+
+        .ans-text { display: none; margin-top: 15px; padding: 20px; background: rgba(0, 255, 0, 0.15); border-radius: 15px; border: 3px dashed var(--main-green); color: #FFFFFF; font-size: 28px; font-weight: bold; animation: fadeIn 0.4s;}
+
+        /* تنسيق الكسور والأرقام */
+        .math-ltr { display: inline-block; direction: ltr; font-family: Tahoma, sans-serif; font-weight: bold; color: var(--light-yellow); padding: 0 5px; }
+        .frac {
+            display: inline-flex; flex-direction: column; align-items: center;
+            vertical-align: middle; margin: 0 8px; line-height: 1; font-weight: bold; color: var(--light-yellow); font-size: 1.2em; text-shadow: 0 0 5px #FFFF00;
+        }
+        .frac .top { border-bottom: 4px solid currentColor; padding: 0 5px; }
+        .frac .bottom { padding: 0 5px; }
+
+        /* الاختبار الشامل */
+        .quiz-opt-cont { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
+        .quiz-label { display: block; padding: 15px 20px; border: 3px solid #00FF00; border-radius: 15px; cursor: pointer; background-color: #002200; font-size: 30px; color: #FFFFFF; font-weight: bold; transition: 0.3s;}
+        .quiz-label:hover { background: #004400; transform: scale(1.02); box-shadow: 0 0 15px #00FF00;}
+        .quiz-label input[type="radio"] { margin-left: 20px; transform: scale(2.5); cursor: pointer; accent-color: #00FF00;}
+        .result-box { text-align: center; font-size: 40px; margin-top: 40px; padding: 30px; border: 6px dashed var(--main-green); display: none; background-color: rgba(0, 255, 0, 0.15); border-radius: 25px; color: var(--light-yellow); font-weight: bold; text-shadow: 0 0 20px #00FF00; }
+        
+        .emoji-big { font-size: 65px; margin: 10px; display: inline-block; animation: pulse 1s infinite alternate; }
+
+        /* رسومات الـ SVG */
+        .svg-container { background-color: #FFFFFF; padding: 15px; border-radius: 15px; display: block; text-align: center; border: 5px solid #FFFF00; margin: 10px auto; direction: ltr; max-width: fit-content; box-shadow: 0 0 20px #FFFF00;}
+        .chart-box { background-color: #fff; padding: 20px; border-radius: 15px; border: 5px solid #00FFFF; display: block; margin: 20px auto; text-align: center; direction: ltr; max-width: fit-content; box-shadow: 0 0 20px #00FFFF;}
+        
+        .game-feedback { font-size: 45px; font-weight: bold; margin-top: 20px; display: none; padding: 15px; border-radius: 15px; text-align: center; }
+        
+        .loading-text { color: #FFFF00; animation: pulse 0.5s infinite alternate; }
+        @keyframes pulse { from { opacity: 0.7; transform: scale(0.95); } to { opacity: 1; transform: scale(1.05); } }
+    </style>
+</head>
+<body>
+
+    <div class="timer-box" id="timer-box">
+        ⏳ <span id="timer-text">٣٠:٠٠</span>
+    </div>
+
+    <div class="bg-decorations">
+        <div class="balloon b1">🎈</div>
+        <div class="balloon b2">🎈</div>
+        <div class="balloon b3">🎈</div>
+        <div class="teddy-bear">🧸</div>
+        <div class="ferris-wheel">🎡</div>
+        <div class="rocket">🚀</div>
+    </div>
+
+    <div id="fireworks-container"></div>
+
+    <audio id="audio-clock" src="clock.mp3" preload="auto"></audio>
+    <audio id="audio-win" src="win.mp3" preload="auto"></audio>
+    <audio id="audio-lose" src="lose.wav" preload="auto"></audio>
+    <audio id="audio-lets-go" src="lets go.mp3" preload="auto"></audio>
+
+    <div class="header">
+        <div class="emoji-big">🤩</div><div class="emoji-big">🍕</div><div class="emoji-big">🚀</div><div class="emoji-big">🎈</div><div class="emoji-big">🎨</div>
+        <h1>هيا بنا نفهم الرياضيات (الصف الثاني الأبتدائى)</h1>
+        <div class="teacher-info">الأستاذ / محمد السيد</div>
+        <div class="phone">MR.Mohamed Elsayed 📱 01002789996</div>
+    </div>
+
+    <div class="nav-container">
+        <button class="nav-btn active" onclick="showTab(0, this)">💡 كراسة الأسرار</button>
+        <button class="nav-btn" onclick="showTab(1, this)">📝 تدريبات (١)</button>
+        <button class="nav-btn" onclick="showTab(2, this)">📝 تدريبات (٢)</button>
+        <button class="nav-btn" onclick="showTab(3, this)" style="border-color: #FF00FF; color: #FF00FF;">🎮 لعبة الوجوه</button>
+        <button class="nav-btn" onclick="showTab(4, this)" style="border-color: #FFFF00; color: #FFFF00;">🏆 الاختبار الشامل</button>
+        <button class="nav-btn" onclick="showTab(5, this)" style="border-color: #00FFFF; color: #00FFFF;">📊 مسائل ورسومات</button>
+    </div>
+
+    <div id="tab0" class="tab-content active-tab">
+        <div class="box">
+            <div class="note-title">🎈 لاحظ الأول: الأعداد الزوجية والفردية</div>
+            <ul>
+                <li><strong>الأعداد الزوجية:</strong> أرقام طيبة بنقدر نقسمها بالنص بالظبط! <br>(٠، ٢، ٤، ٦، ٨).</li>
+                <li><strong>الأعداد الفردية:</strong> أرقام شقية دايماً بتخلي واحد لوحده! <br>(١، ٣، ٥، ٧، ٩).</li>
+            </ul>
+        </div>
+        <div class="box">
+            <div class="note-title">📏 لاحظ الثاني: التقدير والتقريب</div>
+            <ul>
+                <li><strong>التقدير:</strong> بناخد أول رقم على الشمال (أكبر خانة)، ونحول كل اللي قبله لأصفار. (مثال: تقدير ٨٤ هو ٨٠).</li>
+                <li><strong>التقريب لأقرب عشرة:</strong> نبص على الآحاد.. 
+                    <br>- الآحاد <strong>بخيل</strong> (٠، ١، ٢، ٣، ٤) مش بيدي حاجة ونحط صفر.
+                    <br>- الآحاد <strong>كريم</strong> (٥، ٦، ٧، ٨، ٩) بيدي العشرات ١ هدية! ونحط صفر.
+                </li>
+            </ul>
+        </div>
+        <div class="box">
+            <div class="note-title">🍕 لاحظ الثالث: الكسور اللذيذة</div>
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                <ul style="flex: 1; min-width: 300px;">
+                    <li><strong>البسط (الرقم اللي فوق):</strong> عدد الأجزاء الملونة.</li>
+                    <li><strong>المقام (الرقم اللي تحت):</strong> كل الأجزاء الموجودة!</li>
+                    <li>جزء ملون من ٤ أجزاء = <strong>ربع</strong> <span class="frac"><span class="top">١</span><span class="bottom">٤</span></span>.</li>
+                </ul>
+                <div class="svg-container" style="margin: 10px;">
+                    <svg viewBox="0 0 100 100" width="100%" style="max-width: 120px; height: auto;">
+                        <circle cx="50" cy="50" r="45" fill="#fff" stroke="#000" stroke-width="2"/>
+                        <line x1="50" y1="5" x2="50" y2="95" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="50" x2="95" y2="50" stroke="#000" stroke-width="2"/>
+                        <path d="M 50 50 L 50 5 A 45 45 0 0 1 95 50 Z" fill="#FF0000" stroke="#000" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="box">
+            <div class="note-title">🧮 لاحظ الرابع: المصفوفات وعائلة الحقائق</div>
+            <ul>
+                <li><strong>المصفوفة:</strong> أشكال مرصوصة بانتظام ومفيش فيها فراغات. <br>بنسميها: <strong>(عدد الصفوف) في (عدد الأعمدة)</strong>.</li>
+                <li><strong>عائلة الحقائق:</strong> ثلاث أرقام (مثال: ٥، ٤، ٩).. الجمع: ٥+٤=٩، الطرح: ٩-٤=٥.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="tab1" class="tab-content"><h2 style="text-align: center; color: #ADFF2F; text-shadow: 0 0 10px #ADFF2F;">📝 تدريبات الجزء الأول (٣٠ سؤال)</h2><div id="p1-cont"></div></div>
+    
+    <div id="tab2" class="tab-content"><h2 style="text-align: center; color: #ADFF2F; text-shadow: 0 0 10px #ADFF2F;">📝 تدريبات الجزء الثاني (٣٠ سؤال)</h2><div id="p2-cont"></div></div>
+    
+    <div id="tab3" class="tab-content">
+        <h2 style="text-align: center; color: #FF00FF; text-shadow: 0 0 20px #FF00FF;">🎮 تحدي الأبطال: جاوب صح واضحك! (٣٠ سؤال)</h2>
+        <div id="game-cont"></div>
+    </div>
+
+    <div id="tab4" class="tab-content">
+        <h2 style="text-align: center; color: #FFFF00; text-shadow: 0 0 20px #FFFF00;">🏆 الاختبار الشامل للأبطال (٣٠ سؤال)</h2>
+        <div id="quiz-cont"></div>
+        <button class="nav-btn" style="width:100%; margin-top:30px; font-size: 38px; padding: 25px; background-color: #005500; border: 4px solid #00FF00;" onclick="calcQuiz()">🏁 احسب درجتي في الاختبار الأول 🏁</button>
+        <div id="quiz-result" class="result-box"></div>
+        <button id="show-answers-btn" class="opt-btn" style="width:100%; margin-top:20px; font-size: 30px; display: none;" onclick="showQuizAnswers()">🔍 إظهار الحلول والخطوات</button>
+    </div>
+
+    <div id="tab5" class="tab-content">
+        <h2 style="text-align: center; color: #00FFFF; text-shadow: 0 0 20px #00FFFF;">📊 مسائل الأبطال: الرسوم البيانية والمصفوفات والكسور (٤٠ سؤال)</h2>
+        
+        <div class="box" style="text-align: center; background-color: #001a22;">
+            <span class="question-title" style="color: #00FFFF;">📈 التمثيل البياني بالأعمدة: الخضراوات المفضلة</span>
+            <div class="chart-box">
+                <svg viewBox="0 0 450 310" width="100%" style="max-width: 450px; height: auto;">
+                    <line x1="50" y1="20" x2="50" y2="250" stroke="#000" stroke-width="2" />
+                    <line x1="50" y1="250" x2="430" y2="250" stroke="#000" stroke-width="2" />
+                    <text x="35" y="255" fill="#000" font-size="20" font-weight="bold">٠</text>
+                    <line x1="50" y1="200" x2="430" y2="200" stroke="#ccc" /> <text x="35" y="205" fill="#000" font-size="20" font-weight="bold">١٠</text>
+                    <line x1="50" y1="150" x2="430" y2="150" stroke="#ccc" /> <text x="35" y="155" fill="#000" font-size="20" font-weight="bold">٢٠</text>
+                    <line x1="50" y1="100" x2="430" y2="100" stroke="#ccc" /> <text x="35" y="105" fill="#000" font-size="20" font-weight="bold">٣٠</text>
+                    <line x1="50" y1="50" x2="430" y2="50" stroke="#ccc" />  <text x="35" y="55" fill="#000" font-size="20" font-weight="bold">٤٠</text>
+                    <rect x="80" y="200" width="50" height="50" fill="#FF4444" stroke="#000" /> <text x="105" y="280" fill="#000" font-size="20" text-anchor="middle">جزر</text>
+                    <rect x="160" y="50" width="50" height="200" fill="#FF66B2" stroke="#000" /> <text x="185" y="280" fill="#000" font-size="20" text-anchor="middle">طماطم</text>
+                    <rect x="240" y="150" width="50" height="100" fill="#33CC33" stroke="#000" /> <text x="265" y="280" fill="#000" font-size="20" text-anchor="middle">خيار</text>
+                    <rect x="320" y="200" width="50" height="50" fill="#FFFF66" stroke="#000" /> <text x="345" y="280" fill="#000" font-size="20" text-anchor="middle">بازلاء</text>
+                </svg>
+            </div>
+        </div>
+
+        <div id="vis-cont"></div>
+        
+        <button class="nav-btn" style="width:100%; margin-top:30px; font-size: 38px; padding: 25px; background-color: #002244; border: 4px solid #00FFFF; color: #00FFFF;" onclick="calcVisQuiz()">🏁 احسب درجتي في المسائل 🏁</button>
+        <div id="vis-result" class="result-box" style="border-color: #00FFFF; text-shadow: 0 0 15px #00FFFF;"></div>
+        <button id="vis-show-answers-btn" class="opt-btn" style="width:100%; margin-top:20px; font-size: 30px; display: none; background-color: #004400; border-color: #00FFFF; color: #00FFFF;" onclick="showVisAnswers()">🔍 إظهار الحلول والخطوات</button>
+    </div>
+
+    <script>
+        const sndThink = document.getElementById('audio-clock');
+        const sndClap = document.getElementById('audio-win');
+        const sndWrong = document.getElementById('audio-lose');
+        const sndLetsGo = document.getElementById('audio-lets-go');
+
+        // كسر القفل لتشغيل الصوت
+        let isAudioUnlocked = false;
+        document.body.addEventListener('click', function() {
+            if (isAudioUnlocked) return;
+            [sndThink, sndClap, sndWrong, sndLetsGo].forEach(a => {
+                a.volume = 0; 
+                let p = a.play();
+                if(p !== undefined) p.then(() => { a.pause(); a.currentTime=0; a.volume=1; }).catch(()=>{});
+            });
+            isAudioUnlocked = true;
+        }, { once: true });
+
+        // تشغيل الألعاب النارية
+        function showFireworks() {
+            const container = document.getElementById('fireworks-container');
+            container.style.display = 'block';
+            container.innerHTML = ''; 
+            
+            const emojis = ['🎆', '🎇', '✨', '🎊', '🎉', '🚀', '🌟', '🍕'];
+            for(let i=0; i<45; i++) {
+                let p = document.createElement('div');
+                p.className = 'firework-particle';
+                p.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                p.style.left = 50 + (Math.random() * 20 - 10) + '%';
+                p.style.top = 50 + (Math.random() * 20 - 10) + '%';
+                
+                let angle = Math.random() * Math.PI * 2;
+                let distance = Math.random() * 500 + 100; 
+                p.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                p.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                container.appendChild(p);
+            }
+            setTimeout(() => {
+                container.style.display = 'none';
+                container.innerHTML = '';
+            }, 2000);
+        }
+
+        function playSnd(snd) {
+            if (!snd) return;
+            snd.pause(); 
+            snd.currentTime = 0;
+            let p = snd.play(); 
+            if(p !== undefined) p.catch(()=>{});
+        }
+
+        function playThinkingAndThen(isCorrect, callback) {
+            sndThink.pause(); sndClap.pause(); sndWrong.pause();
+            
+            sndThink.currentTime = 0;
+            let p = sndThink.play();
+            if(p !== undefined) p.catch(e=>console.log(e));
+            
+            setTimeout(() => {
+                sndThink.pause();
+                if(isCorrect) {
+                    sndClap.currentTime = 0;
+                    let pc = sndClap.play();
+                    if(pc !== undefined) pc.catch(e=>console.log(e));
+                } else {
+                    sndWrong.currentTime = 0;
+                    let pw = sndWrong.play();
+                    if(pw !== undefined) pw.catch(e=>console.log(e));
+                }
+                callback();
+            }, 3000);
+        }
+
+        function h(str) {
+            return str.toString().replace(/[0-9]/g, w => ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'][+w]);
+        }
+        const f = (n, d) => `<span class='frac'><span class='top'>${h(n)}</span><span class='bottom'>${h(d)}</span></span>`;
+
+        // ================= إدارة العداد الزمني للاختبارات =================
+        let timeInSeconds = 30 * 60;
+        let timerInterval = null;
+        let currentExamTab = -1;
+
+        function manageTimer(index) {
+            const timerBox = document.getElementById('timer-box');
+            if (index === 4 || index === 5) {
+                timerBox.style.display = 'block';
+                // إعادة ضبط العداد إذا دخل التلميذ لاختبار مختلف لأول مرة
+                if (currentExamTab !== index) {
+                    currentExamTab = index;
+                    clearInterval(timerInterval);
+                    timeInSeconds = 30 * 60; // 30 دقيقة
+                    document.getElementById('timer-text').innerText = "٣٠:٠٠";
+                    timerBox.style.borderColor = "#00FFFF";
+                    timerBox.style.color = "#00FFFF";
+                    timerBox.style.boxShadow = "0 0 20px #00FFFF";
+                    
+                    timerInterval = setInterval(function() {
+                        if (timeInSeconds <= 0) {
+                            clearInterval(timerInterval);
+                            document.getElementById('timer-text').innerText = "٠٠:٠٠";
+                            timerBox.style.borderColor = "red";
+                            timerBox.style.color = "red";
+                            timerBox.style.boxShadow = "0 0 30px red";
+                            alert("⏳ انتهى الوقت المخصص للاختبار يا بطل!");
+                        } else {
+                            timeInSeconds--;
+                            let m = Math.floor(timeInSeconds / 60);
+                            let s = timeInSeconds % 60;
+                            document.getElementById('timer-text').innerText = h(m.toString().padStart(2, '0')) + ":" + h(s.toString().padStart(2, '0'));
+                        }
+                    }, 1000);
+                }
+            } else {
+                timerBox.style.display = 'none';
+                clearInterval(timerInterval);
+                currentExamTab = -1;
+            }
+        }
+
+        function showTab(index, btnEl) {
+            playSnd(sndLetsGo);
+
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active-tab'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab' + index).classList.add('active-tab');
+            if(btnEl) btnEl.classList.add('active');
+            else document.querySelectorAll('.nav-btn')[index].classList.add('active');
+
+            // التحكم في العداد الزمني (تفعيله فقط لآخر زرارين)
+            manageTimer(index);
+        }
+
+        // ================= مولد الأسئلة =================
+        const allQuestions = [];
+        
+        for(let i=11; i<=40; i++) {
+            let isEven = i % 2 === 0;
+            let ansStr = isEven ? 'زوجي' : 'فردي';
+            allQuestions.push({
+                type: 'نص', q: `العدد ${h(i)} هو عدد:`, opts: [`فردي`, `زوجي`], correct: isEven?1:0, exp: `الآحاد ${h(i%10)} وده رقم ${isEven?'زوجي بيحب يقسم بالنص':'فردي شقي'}.<br><span style="color: #FFFF00;">الإجابة هي: ${ansStr}</span>`
+            });
+        }
+        for(let i=41; i<=70; i++) {
+            let rem = i % 10;
+            let ans = rem >= 5 ? i + (10 - rem) : i - rem;
+            let w1 = h(ans+10); let w2 = h(Math.abs(ans-10));
+            if(w1 === h(ans)) w1 = h(ans+20);
+            if(w2 === h(ans) || w2 === w1) w2 = h(ans+30);
+            let opts = [h(ans), w1, w2].sort(()=>Math.random()-0.5);
+            allQuestions.push({
+                type: 'نص', q: `تقريب العدد ${h(i)} لأقرب عشرة:`, opts: opts, correct: opts.indexOf(h(ans)), exp: `الآحاد ${h(rem)} وده رقم (${rem>=5?'كريم يدي ١':'بخيل'}).<br><span style="color: #FFFF00;">الإجابة هي: ${h(ans)}</span>`
+            });
+        }
+        
+        let usedEst = [];
+        for(let i=0; i<20; i++) {
+            let num, tens, ones, ans;
+            do {
+                tens = Math.floor(Math.random() * 8) + 1;
+                ones = Math.floor(Math.random() * 9);
+                num = tens * 10 + ones;
+            } while(usedEst.includes(num));
+            usedEst.push(num);
+            ans = tens * 10;
+            let w1 = h(ans+10); let w2 = h(ans+20);
+            let opts = [h(ans), w1, w2].sort(()=>Math.random()-0.5);
+            allQuestions.push({
+                type: 'نص', q: `تقدير العدد ${h(num)} من أول رقم يسار:`, opts: opts, correct: opts.indexOf(h(ans)), exp: `ناخد الرقم اللي على اليسار (${h(tens)}) ونحط قدامه أصفار.<br><span style="color: #FFFF00;">الإجابة هي: ${h(ans)}</span>`
+            });
+        }
+
+        let usedMath = [];
+        for(let i=0; i<40; i++) {
+            let a, b, isAdd, key, ans;
+            do {
+                a = Math.floor(Math.random() * 40) + 10;
+                b = Math.floor(Math.random() * 30) + 10;
+                isAdd = Math.random() > 0.5;
+                if(!isAdd && a < b) { let temp=a; a=b; b=temp; }
+                key = isAdd ? `A_${Math.min(a,b)}_${Math.max(a,b)}` : `S_${a}_${b}`;
+            } while(usedMath.includes(key));
+            usedMath.push(key);
+
+            if(isAdd) {
+                ans = a + b;
+                let w1 = h(ans+10); let w2 = h(Math.abs(ans-2));
+                if(w2 === h(ans) || w2 === w1) w2 = h(ans+5);
+                let opts = [h(ans), w1, w2].sort(()=>Math.random()-0.5);
+                allQuestions.push({ type: 'نص', q: `ناتج ${h(a)} + ${h(b)} =`, opts: opts, correct: opts.indexOf(h(ans)), exp: `نجمع الآحاد مع الآحاد والعشرات مع العشرات.<br><span style="color: #FFFF00;">الإجابة هي: ${h(ans)}</span>`});
+            } else {
+                ans = a - b;
+                let w1 = h(ans+10);
+                let w2 = ans >= 5 ? h(ans - 5) : h(ans + 5);
+                if(w2 === h(ans) || w2 === w1) w2 = h(ans + 15);
+                let opts = [h(ans), w1, w2].sort(()=>Math.random()-0.5);
+                allQuestions.push({ type: 'نص', q: `ناتج ${h(a)} - ${h(b)} =`, opts: opts, correct: opts.indexOf(h(ans)), exp: `نطرح الآحاد من الآحاد، لو مينفعش نستلف.<br><span style="color: #FFFF00;">الإجابة هي: ${h(ans)}</span>`});
+            }
+        }
+
+        allQuestions.push(
+            { type: 'نص', q: `العدد ٦٢٧ هو عدد:`, opts: [`فردي`, `زوجي`], correct: 0, exp: `رقم الآحاد (٧) عدد شقي، إذن هو فردي.<br><span style="color: #FFFF00;">الإجابة هي: فردي</span>` },
+            { type: 'نص', q: `الكسر الذي بسطه ١ ومقامه ٣ هو:`, opts: [f(1,3), f(3,1), f(1,2)], correct: 0, exp: `البسط دايماً فوق والمقام تحت.<br><span style="color: #FFFF00;">الإجابة هي: ${f(1,3)}</span>` },
+            { type: 'نص', q: `تقريب العدد ٧٨ لأقرب عشرة هو:`, opts: [h(80), h(70), h(90)], correct: 0, exp: `الآحاد ٨ كريم يدي العشرات ١ ونحط صفر، تبقى ٨٠.<br><span style="color: #FFFF00;">الإجابة هي: ${h(80)}</span>` },
+            { type: 'نص', q: `ناتج ٦٠ - ٣٧ =`, opts: [h(23), h(33), h(13)], correct: 0, exp: `نستلف من الـ ٦ عشان الصفر مش هينفع نطرح منه ٧. الناتج ٢٣.<br><span style="color: #FFFF00;">الإجابة هي: ${h(23)}</span>` },
+            { type: 'نص', q: `أي المسائل الآتية ناتجها زوجي؟`, opts: [h(5)+"+"+h(5), h(1)+"+"+h(2), h(6)+"+"+h(3)], correct: 0, exp: `٥+٥=١٠ والـ ١٠ أولها صفر (زوجي).<br><span style="color: #FFFF00;">الإجابة هي: ${h(5)}+${h(5)}</span>` },
+            { type: 'نص', q: `العدد التالي في النمط: ٢٠، ٢٢، ٢٤، ...`, opts: [h(26), h(25), h(28)], correct: 0, exp: `النمط بيزود ٢ كل مرة.<br><span style="color: #FFFF00;">الإجابة هي: ${h(26)}</span>` },
+            { type: 'نص', q: `تقدير العدد ١٦٠ من أول رقم يسار هو:`, opts: [h(100), h(200), h(150)], correct: 0, exp: `ناخد الـ ١ اللي في المئات ونحط الباقي أصفار.<br><span style="color: #FFFF00;">الإجابة هي: ${h(100)}</span>` },
+            { type: 'نص', q: `ضعف العدد ١٢ يمثل عدداً:`, opts: [`زوجياً`, `فردياً`], correct: 0, exp: `١٢+١٢=٢٤ والآحاد ٤ (زوجي).<br><span style="color: #FFFF00;">الإجابة هي: زوجياً</span>` },
+            { type: 'نص', q: `معادلة الجمع لمصفوفة ٤ في ٤ هي:`, opts: [h(4)+"+"+h(4)+"+"+h(4)+"+"+h(4), h(4)+"+"+h(4), h(4)+"+"+h(4)+"+"+h(4)], correct: 0, exp: `هنجمع الأربعة أربع مرات.<br><span style="color: #FFFF00;">الإجابة هي: ${h(4)}+${h(4)}+${h(4)}+${h(4)}</span>` },
+            { type: 'نص', q: `العدد الزوجي التالي لـ ١٨ هو:`, opts: [h(20), h(19), h(16)], correct: 0, exp: `بعد ١٨ ييجي ١٩ (فردي) وبعده ٢٠ (زوجي).<br><span style="color: #FFFF00;">الإجابة هي: ${h(20)}</span>` },
+            { type: 'نص', q: `الواحد الصحيح = ....... أرباع`, opts: [h(4), h(3), h(2)], correct: 0, exp: `البيتزا الكاملة فيها ٤ أرباع.<br><span style="color: #FFFF00;">الإجابة هي: ${h(4)}</span>` },
+            { type: 'نص', q: `العدد الفردي السابق لـ ٢٩ هو:`, opts: [h(27), h(28), h(31)], correct: 0, exp: `قبل ٢٩ ييجي ٢٨ (زوجي) وقبله ٢٧ (فردي).<br><span style="color: #FFFF00;">الإجابة هي: ${h(27)}</span>` },
+            { type: 'نص', q: `من عائلة ٥، ٩، ١٤ المعادلة الصحيحة:`, opts: [h(9)+"+"+h(5)+"="+h(14), h(14)+"-"+h(5)+"="+h(0), h(5)+"+"+h(14)+"="+h(9)], correct: 0, exp: `نجمع الصغيرين يدينا الكبير.<br><span style="color: #FFFF00;">الإجابة هي: ${h(9)}+${h(5)}=${h(14)}</span>` },
+            { type: 'نص', q: `ناتج ١٦٨ + ٥٤ (قارن مع) ٣٢٠ - ١٠٠`, opts: [">", "=", "<"], correct: 0, exp: `الأول ٢٢٢ والتاني ٢٢٠، إذن ٢٢٢ أكبر.<br><span style="color: #FFFF00;">الإجابة هي: ></span>` },
+            { type: 'نص', q: `تقريب ١٢٠ لأقرب مائة:`, opts: [h(100), h(200), h(150)], correct: 0, exp: `العشرات ٢ بخيل، إذن ١٠٠.<br><span style="color: #FFFF00;">الإجابة هي: ${h(100)}</span>` },
+            { type: 'نص', q: `تقدير ٣٩١ + ٤٠٨ (أول رقم يسار):`, opts: [h(700), h(800), h(600)], correct: 0, exp: `٣٠٠ + ٤٠٠ = ٧٠٠.<br><span style="color: #FFFF00;">الإجابة هي: ${h(700)}</span>` },
+            { type: 'نص', q: `حل ٧٦ + ١٥ =`, opts: [h(91), h(81), h(95)], correct: 0, exp: `نجمعهم: ٩١.<br><span style="color: #FFFF00;">الإجابة هي: ${h(91)}</span>` },
+            { type: 'نص', q: `حل ٣٣ - ١٤ =`, opts: [h(19), h(29), h(21)], correct: 0, exp: `نطرحهم بالاستلاف: ١٩.<br><span style="color: #FFFF00;">الإجابة هي: ${h(19)}</span>` },
+            { type: 'نص', q: `الكسر المعبر عن نصف هو:`, opts: [f(1,2), f(1,3), f(2,3)], correct: 0, exp: `جزء من جزأين.<br><span style="color: #FFFF00;">الإجابة هي: ${f(1,2)}</span>` },
+            { type: 'نص', q: `النمط ٩٣، ٨٣، ٧٣ قاعدته:`, opts: ["طرح ١٠", "طرح ١", "جمع ١٠"], correct: 0, exp: `العشرات بتقل ١.<br><span style="color: #FFFF00;">الإجابة هي: طرح ١٠</span>` }
+        );
+
+        allQuestions.sort(() => Math.random() - 0.5);
+        const qPrac1 = allQuestions.slice(0, 30);
+        const qPrac2 = allQuestions.slice(30, 60);
+        const qGame  = allQuestions.slice(60, 90);
+        const qQuiz  = allQuestions.slice(90, 120);
+
+        // --- النافذة السادسة (٤٠ سؤال رسوم ومصفوفات وكسور ومسائل كلامية) ---
+        const qVis = [];
+
+        function drawFractionSVG(parts, colored) {
+            let svg = `<svg viewBox="0 0 100 100" width="100%" style="max-width: 120px; height: auto;">`;
+            if (parts === 2) {
+                svg += `<circle cx="50" cy="50" r="45" fill="#fff" stroke="#000" stroke-width="2"/>`;
+                if(colored===1) svg += `<path d="M 50 5 A 45 45 0 0 1 50 95 L 50 50 Z" fill="#FF00FF" stroke="#000" stroke-width="2"/>`;
+            } else if (parts === 3) {
+                svg += `<rect x="10" y="20" width="80" height="60" fill="#fff" stroke="#000" stroke-width="2"/>`;
+                svg += `<line x1="36.6" y1="20" x2="36.6" y2="80" stroke="#000" stroke-width="2"/>`;
+                svg += `<line x1="63.3" y1="20" x2="63.3" y2="80" stroke="#000" stroke-width="2"/>`;
+                if(colored>=1) svg += `<rect x="10" y="20" width="26.6" height="60" fill="#00FFFF" stroke="#000" stroke-width="2"/>`;
+                if(colored===2) svg += `<rect x="36.6" y="20" width="26.6" height="60" fill="#00FFFF" stroke="#000" stroke-width="2"/>`;
+            } else if (parts === 4) {
+                svg += `<circle cx="50" cy="50" r="45" fill="#fff" stroke="#000" stroke-width="2"/>`;
+                svg += `<line x1="50" y1="5" x2="50" y2="95" stroke="#000" stroke-width="2"/>`;
+                svg += `<line x1="5" y1="50" x2="95" y2="50" stroke="#000" stroke-width="2"/>`;
+                if(colored>=1) svg += `<path d="M 50 50 L 50 5 A 45 45 0 0 1 95 50 Z" fill="#FF0000" stroke="#000" stroke-width="2"/>`;
+                if(colored>=2) svg += `<path d="M 50 50 L 95 50 A 45 45 0 0 1 50 95 Z" fill="#FF0000" stroke="#000" stroke-width="2"/>`;
+                if(colored>=3) svg += `<path d="M 50 50 L 50 95 A 45 45 0 0 1 5 50 Z" fill="#FF0000" stroke="#000" stroke-width="2"/>`;
+            }
+            svg += `</svg>`;
+            return `<div class="svg-container">${svg}</div>`;
+        }
+
+        function drawArraySVG(r, c) {
+            let svg = `<svg viewBox="0 0 ${c*45 + 10} ${r*45 + 10}" width="100%" style="max-width: ${c*45 + 10}px; height: auto;">`;
+            for(let i=0; i<r; i++) {
+                for(let j=0; j<c; j++) {
+                    svg += `<text x="${j*45 + 5}" y="${i*45 + 35}" font-size="30">🍎</text>`;
+                }
+            }
+            svg += `</svg>`;
+            return `<div class="svg-container">${svg}</div>`;
+        }
+
+        const fracTypes = [[1,2,'نصف'], [1,3,'ثُلث'], [2,3,'ثُلثان'], [1,4,'رُبع'], [3,4,'ثلاثة أرباع']];
+        for(let i=0; i<10; i++) {
+            let item = fracTypes[i % fracTypes.length];
+            let ans = f(item[0], item[1]);
+            let w1 = f(item[1], item[0]);
+            let w2 = f(1, item[1]+1);
+            let opts = [ans, w1, w2].sort(()=>Math.random()-0.5);
+            qVis.push({
+                q: `${drawFractionSVG(item[1], item[0])}<br>الكسر الذي يمثل الجزء الملون هو:`,
+                opts: opts,
+                correct: opts.indexOf(ans), exp: `الجزء الملون فوق (البسط)، والعدد الكلي تحت (المقام)، ويقرأ ${item[2]}.<br><span style="color: #FFFF00;">الإجابة هي: ${ans}</span>`
+            });
+        }
+
+        for(let i=0; i<10; i++) {
+            let r = Math.floor(Math.random() * 3) + 2; 
+            let c = Math.floor(Math.random() * 3) + 2; 
+            let total = r * c;
+            let o1 = h(total);
+            let o2 = h(total+1);
+            let o3 = h(total-2);
+            if (o3 === o1 || o3 === o2) o3 = h(total+2);
+            let opts = [o1, o2, o3].sort(()=>Math.random()-0.5);
+            qVis.push({
+                q: `${drawArraySVG(r, c)}<br>المصفوفة المقابلة اسمها (${h(r)} في ${h(c)}) وعدد عناصرها:`,
+                opts: opts,
+                correct: opts.indexOf(o1), exp: `نجمع الصفوف أو نعد كل التفاح، الناتج ${h(total)}.<br><span style="color: #FFFF00;">الإجابة هي: ${h(total)}</span>`
+            });
+        }
+
+        let optsG1 = ["الموز", "التفاح", "العنب"].sort(()=>Math.random()-0.5);
+        qVis.push({ q: `ما الفاكهة التي يفضلها أكبر عدد؟`, opts: optsG1, correct: optsG1.indexOf("الموز"), exp: `الموز عموده أطول واحد يوصل لـ ٣٠.<br><span style="color: #FFFF00;">الإجابة هي: الموز</span>`});
+        let optsG2 = [h(20), h(10), h(30)].sort(()=>Math.random()-0.5);
+        qVis.push({ q: `ما عدد الأطفال الذين يفضلون البرتقال؟`, opts: optsG2, correct: optsG2.indexOf(h(20)), exp: `عمود البرتقال يقف عند الرقم ٢٠.<br><span style="color: #FFFF00;">الإجابة هي: ${h(20)}</span>`});
+        let optsG3 = [h(20), h(30), h(10)].sort(()=>Math.random()-0.5);
+        qVis.push({ q: `إجمالي من يفضلون التفاح والعنب معاً؟`, opts: optsG3, correct: optsG3.indexOf(h(20)), exp: `التفاح ١٠ والعنب ١٠، إذن ١٠+١٠=٢٠.<br><span style="color: #FFFF00;">الإجابة هي: ${h(20)}</span>`});
+        let optsG4 = [h(10), h(20), h(30)].sort(()=>Math.random()-0.5);
+        qVis.push({ q: `الفرق بين الموز والبرتقال؟`, opts: optsG4, correct: optsG4.indexOf(h(10)), exp: `الموز ٣٠ والبرتقال ٢٠، نطرح ٣٠-٢٠=١٠.<br><span style="color: #FFFF00;">الإجابة هي: ${h(10)}</span>`});
+        let optsG5 = ["التفاح", "البرتقال", "الموز"].sort(()=>Math.random()-0.5);
+        qVis.push({ q: `ما الفاكهة التي يفضلها ١٠ أطفال فقط؟`, opts: optsG5, correct: optsG5.indexOf("التفاح"), exp: `عمود التفاح والعنب عند الـ ١٠، الاختيار الموجود هو التفاح.<br><span style="color: #FFFF00;">الإجابة هي: التفاح</span>`});
+
+        const wordProbs = [
+            ["مع أريج ٤٨ جنيهاً، اشترت لعبة بـ ٢٥ جنيهاً. يتبقى معها:", h(23), h(73), h(33), "يتبقى يعني نطرح: ٤٨ - ٢٥ = ٢٣."],
+            ["اشترت أيه فستاناً بـ ١٢٠ وحذاء بـ ١١٠، ما دفعته هو:", h(230), h(10), h(130), "دفعته يعني نجمع: ١٢٠ + ١١٠ = ٢٣٠."],
+            ["مع يوسف ورقة بـ ٥٠ جنيهاً و ٣ ورقات بـ ١٠ جنيهات. فإن المبلغ كله:", h(80), h(53), h(60), "٣ ورقات بـ ١٠ يعني ٣٠. نجمع ٥٠ + ٣٠ = ٨٠."],
+            ["اشترى محمد أدوات مدرسيه بـ ٢٥ جنيه ودفع ٥٠ جنيهاً،فماالباقي :", h(25), h(75), h(15), "نطرح ٥٠ - ٢٥ = ٢٥."],
+            ["مجموع ١٠٠ج و ٥٠ج و ٥ج هو:", h(155), h(105), h(150), "١٠٠ + ٥٠ + ٥ = ١٥٥."],
+            ["عائلة الحقائق للأعداد (٧، ٨، ١٥) المعادلة الصحيحة هي:", `${h(8)}+${h(7)}=${h(15)}`, `${h(15)}+${h(8)}=${h(7)}`, `${h(15)}+${h(7)}=${h(8)}`, "نجمع الصغيرين يدينا الكبير."],
+            ["إذا كان ٦ + ٤ = ١٠، فإن ١٠ - ٤ =", h(6), h(14), h(4), "الطرح عكس الجمع، الناقص هو ٦."],
+            ["شجرة عليها ٥ عصافير، طارت جميعاً، الكسر هو:", f(5,5), f(1,5), f(3,5), "الكل طار، يعني ٥ أجزاء من ٥."],
+            ["عمر أحمد الآن ٧ سنوات، فإن عمره بعد ٣ سنوات:", h(10), h(4), h(13), "بعد يعني نجمع: ٧ + ٣ = ١٠."],
+            ["اليوم فيه كم ساعة؟", h(24), h(12), h(7), "اليوم الكامل ٢٤ ساعة."],
+            ["أصغر عدد زوجي موجب هو:", h(2), h(4), h(6), "الصفر ليس موجباً ولا سالباً، إذن ٢."],
+            ["مصفوفة (٢ في ٣) معادلة جمعها المتكرر هي:", `${h(3)}+${h(3)}`, `${h(2)}+${h(3)}`, `${h(2)}+${h(2)}+${h(2)}`, "نجمع الأعمدة (٣) مرتين أو الصفوف ٣ مرات."],
+            ["٧٥ قرش تعبر عن الكسر:", f(3,4), f(1,4), f(1,2), "ثلاثة أرباع الجنيه."],
+            ["تقدير ٥٢ - ٢٩ بالتقريب لأقرب عشرة:", h(20), h(30), h(10), "٥٠ - ٣٠ = ٢٠."],
+            ["عدد أيام الأسبوع:", h(7), h(30), h(5), "الأسبوع فيه ٧ أيام."]
+        ];
+        wordProbs.forEach(wp => {
+            let opts = [wp[1], wp[2], wp[3]].sort(()=>Math.random()-0.5);
+            qVis.push({ q: wp[0], opts: opts, correct: opts.indexOf(wp[1]), exp: wp[4] + `<br><span style="color: #FFFF00;">الإجابة هي: ${wp[1]}</span>` });
+        });
+
+
+        // --- دوال الإظهار والتفاعل المشتركة ---
+
+        function renderQuestions(contId, data, isGame=false, isQuiz=false, prefix="qz") {
+            let html = '';
+            data.forEach((item, i) => {
+                let safeExp = item.exp.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+                let optsHtml = '';
+                item.opts.forEach((opt, oIdx) => {
+                    let isC = (oIdx === item.correct) ? 'true' : 'false';
+                    if (isQuiz) {
+                        optsHtml += `<label class="quiz-label"><input type="radio" name="${prefix}_${i}" value="${oIdx}"> ${opt}</label>`;
+                    } else {
+                        optsHtml += `<button class="opt-btn" onclick="chkAns(this, ${isC}, '${prefix}_f${i}', '${safeExp}', ${isGame})">${opt}</button>`;
+                    }
+                });
+                
+                if(isQuiz) {
+                    html += `<div class="box"><span class="question-title">🏅 سؤال (${h(i+1)}):</span><p>${item.q}</p><div class="quiz-opt-cont">${optsHtml}</div><div id="${prefix}_f${i}" class="ans-text"></div></div>`;
+                } else if(isGame) {
+                    html += `<div class="box" style="text-align:center; border-color:#FF00FF;"><span class="question-title" style="color:#FF00FF;">🧩 تحدي (${h(i+1)})</span><p style="font-size:32px;">${item.q}</p><div class="options-list">${optsHtml}</div><div id="${prefix}_f${i}" class="game-feedback"></div></div>`;
+                } else {
+                    html += `<div class="box"><span class="question-title">🎈 سؤال (${h(i+1)}):</span><p>${item.q}</p><div class="options-list">${optsHtml}</div><div id="${prefix}_f${i}" class="ans-text"></div></div>`;
+                }
+            });
+            document.getElementById(contId).innerHTML = html;
+        }
+
+        function chkAns(btn, isCorrect, fId, exp, isGame) {
+            const btns = btn.parentElement.querySelectorAll('button');
+            btns.forEach(b => b.disabled = true);
+            
+            const fb = document.getElementById(fId);
+            fb.style.display = 'block';
+            
+            btn.style.background = '#FFFF00'; btn.style.color = '#000';
+            if(isGame) {
+                fb.innerHTML = '🤔 <strong>لحظة... بنفكر...</strong>';
+                fb.style.borderColor = '#FFFF00';
+                fb.style.color = '#FFFF00';
+            } else {
+                fb.innerHTML = '🤔 <strong>ممم... دعنا نفكر...</strong>';
+                fb.style.borderColor = '#FFFF00';
+            }
+
+            playThinkingAndThen(isCorrect, () => {
+                if(isCorrect) {
+                    btn.style.background = '#00FF00'; btn.style.color = '#000';
+                    showFireworks(); // ألعاب نارية مع كل إجابة صحيحة في التدريب
+                    if(isGame) {
+                        fb.innerHTML = `🤩 شاطر! إجابة صحيحة 👏<br><span style="color: #FFFFFF; font-size: 24px; display: block; margin-top: 15px;">التوضيح: ${exp}</span>`;
+                        fb.style.color = '#00FF00'; fb.style.background = 'rgba(0,255,0,0.15)'; fb.style.border = '3px solid #00FF00';
+                    } else {
+                        fb.innerHTML = `🤩 <strong>بطل! إجابة صحيحة 👏.</strong><br>السر: ${exp}`;
+                        fb.style.borderColor = '#00FF00';
+                        fb.style.color = '#FFFFFF';
+                    }
+                } else {
+                    btn.style.background = '#FF0000'; btn.style.color = '#FFF';
+                    if(isGame) {
+                        fb.innerHTML = `😢 خطأ! ركز المرة الجاية 😢<br><span style="color: #FFFFFF; font-size: 24px; display: block; margin-top: 15px;">التوضيح: ${exp}</span>`;
+                        fb.style.color = '#FF4444'; fb.style.background = 'rgba(255,0,0,0.15)'; fb.style.border = '3px solid #FF4444';
+                    } else {
+                        fb.innerHTML = `😢 <strong>إجابة خاطئة يا بطل.</strong><br>السر: ${exp}`;
+                        fb.style.borderColor = '#FF0000';
+                        fb.style.color = '#FFFFFF';
+                    }
+                }
+            });
+        }
+
+        // ================= دوال الاختبار الشامل (النافذة 4) =================
+        function calcQuiz() {
+            let score = 0;
+            qQuiz.forEach((item, i) => {
+                const sel = document.querySelector(`input[name="qz_${i}"]:checked`);
+                if(sel && parseInt(sel.value) === item.correct) score++;
+            });
+
+            const resBox = document.getElementById('quiz-result');
+            resBox.style.display = 'block';
+            resBox.innerHTML = '<div class="emoji-big">🤔</div> يتم التصحيح...';
+            resBox.style.borderColor = '#FFFF00';
+            resBox.style.color = '#FFFF00';
+            
+            const isGoodScore = score >= 15;
+            
+            playThinkingAndThen(isGoodScore, () => {
+                if (isGoodScore) showFireworks(); // ألعاب نارية للنجاح
+                
+                let msg = "";
+                if(score >= 25) msg = "مستوى ممتاز: عبقري رياضيات 🏆🌟";
+                else if(score >= 20) msg = "مستوى جيد جداً: بطل رياضي 🚀";
+                else if(score >= 15) msg = "مستوى جيد: شاطر ومجتهد 👍";
+                else msg = "تقدر تبقى أحسن، راجع وحاول تاني! 💪";
+
+                resBox.style.borderColor = isGoodScore ? '#00FF00' : '#FF4444';
+                resBox.style.color = '#FFFF00';
+                resBox.innerHTML = `الدرجة النهائية:<br><span style="font-size: 90px; display: block; margin: 20px 0; color: ${isGoodScore ? '#00FF00' : '#FF4444'};">${h(score)} / ${h(30)}</span>${msg}`;
+                document.getElementById('show-answers-btn').style.display = 'block';
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            });
+        }
+
+        function showQuizAnswers() {
+            qQuiz.forEach((item, i) => {
+                const fb = document.getElementById(`qz_f${i}`);
+                fb.style.display = 'block';
+                let cleanExp = item.exp.replace(/&quot;/g, '"').replace(/\\'/g, "'");
+                fb.innerHTML = `<strong>السر:</strong> ${cleanExp}`;
+                const correctOpt = document.querySelectorAll(`input[name="qz_${i}"]`)[item.correct].parentElement;
+                correctOpt.style.backgroundColor = '#004400';
+                correctOpt.style.borderColor = '#FFFF00';
+            });
+        }
+
+        // ================= دوال اختبار المسائل والرسومات (النافذة 5) =================
+        function calcVisQuiz() {
+            let score = 0;
+            qVis.forEach((item, i) => {
+                const sel = document.querySelector(`input[name="vs_${i}"]:checked`);
+                if(sel && parseInt(sel.value) === item.correct) score++;
+            });
+
+            const resBox = document.getElementById('vis-result');
+            resBox.style.display = 'block';
+            resBox.innerHTML = '<div class="emoji-big">🤔</div> يتم التصحيح...';
+            resBox.style.borderColor = '#00FFFF';
+            resBox.style.color = '#00FFFF';
+            
+            const isGoodScore = score >= 20; // 50%
+            
+            playThinkingAndThen(isGoodScore, () => {
+                if (isGoodScore) showFireworks(); 
+                
+                let msg = "";
+                if(score >= 35) msg = "مستوى ممتاز: عبقري رسومات وإحصاء 🏆🌟";
+                else if(score >= 28) msg = "مستوى جيد جداً: بطل متميز 🚀";
+                else if(score >= 20) msg = "مستوى جيد: شاطر ومجتهد 👍";
+                else msg = "محتاج تدريب أكتر يا بطل، حاول تاني! 💪";
+
+                resBox.style.borderColor = isGoodScore ? '#00FF00' : '#FF4444';
+                resBox.style.color = '#00FFFF';
+                resBox.innerHTML = `الدرجة النهائية:<br><span style="font-size: 90px; display: block; margin: 20px 0; color: ${isGoodScore ? '#00FF00' : '#FF4444'};">${h(score)} / ${h(40)}</span>${msg}`;
+                document.getElementById('vis-show-answers-btn').style.display = 'block';
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            });
+        }
+
+        function showVisAnswers() {
+            qVis.forEach((item, i) => {
+                const fb = document.getElementById(`vs_f${i}`);
+                fb.style.display = 'block';
+                let cleanExp = item.exp.replace(/&quot;/g, '"').replace(/\\'/g, "'");
+                fb.innerHTML = `<strong>السر:</strong> ${cleanExp}`;
+                const correctOpt = document.querySelectorAll(`input[name="vs_${i}"]`)[item.correct].parentElement;
+                correctOpt.style.backgroundColor = '#004400';
+                correctOpt.style.borderColor = '#00FFFF';
+            });
+        }
+
+        window.onload = function() {
+            renderQuestions('p1-cont', qPrac1, false, false, 'p1');
+            renderQuestions('p2-cont', qPrac2, false, false, 'p2');
+            renderQuestions('game-cont', qGame, true, false, 'gm');
+            // الاختبار الشامل (30 سؤال)
+            renderQuestions('quiz-cont', qQuiz, false, true, 'qz');
+            // اختبار المسائل (40 سؤال)
+            renderQuestions('vis-cont', qVis, false, true, 'vs');
+        };
+    </script>
+</body>
+</html>
